@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Aurora</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #030712;
+        overflow: hidden;
+        height: 100%;
+      }
+      canvas {
+        display: block;
+        width: 100vw;
+        height: 100vh;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="c"></canvas>
+    <script>
+      const canvas = document.getElementById('c')
+      const ctx = canvas.getContext('2d')
+      let w, h, t = 0
+      function resize() {
+        w = canvas.width = innerWidth
+        h = canvas.height = innerHeight
+      }
+      addEventListener('resize', resize)
+      resize()
+      function draw() {
+        t += 0.008
+        const g = ctx.createLinearGradient(0, 0, w, h)
+        g.addColorStop(0, 'hsl(' + (200 + Math.sin(t) * 40) + ',80%,12%)')
+        g.addColorStop(0.5, 'hsl(' + (280 + Math.cos(t * 0.7) * 30) + ',70%,18%)')
+        g.addColorStop(1, 'hsl(' + (160 + Math.sin(t * 1.1) * 25) + ',60%,10%)')
+        ctx.fillStyle = g
+        ctx.fillRect(0, 0, w, h)
+        for (let i = 0; i < 4; i++) {
+          const y = h * (0.25 + i * 0.18) + Math.sin(t + i) * 40
+          ctx.fillStyle = 'rgba(34,211,238,' + (0.08 + i * 0.03) + ')'
+          ctx.beginPath()
+          ctx.ellipse(w * 0.5, y, w * 0.9, 80 + i * 20, 0, 0, Math.PI * 2)
+          ctx.fill()
+        }
+        requestAnimationFrame(draw)
+      }
+      draw()
+    </script>
+  </body>
+</html>

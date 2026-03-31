@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Matrix</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #000;
+        overflow: hidden;
+      }
+      canvas {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="c"></canvas>
+    <script>
+      const chars = 'ﾊﾐﾋｰｳｼﾅﾓﾆｻﾜﾂｵﾘｱﾎﾃﾏｹﾒｴｶｷﾑﾕﾗｾﾈｽﾀﾇﾍ0123456789'
+      const canvas = document.getElementById('c')
+      const ctx = canvas.getContext('2d')
+      let w, h, font, columns, drops
+      function resize() {
+        w = canvas.width = innerWidth
+        h = canvas.height = innerHeight
+        font = 15
+        columns = Math.floor(w / font)
+        drops = Array(columns).fill(1)
+      }
+      addEventListener('resize', resize)
+      resize()
+      function draw() {
+        ctx.fillStyle = 'rgba(0,0,0,0.05)'
+        ctx.fillRect(0, 0, w, h)
+        ctx.fillStyle = '#22c55e'
+        ctx.font = font + 'px monospace'
+        for (let i = 0; i < drops.length; i++) {
+          const text = chars[Math.floor(Math.random() * chars.length)]
+          ctx.fillText(text, i * font, drops[i] * font)
+          if (drops[i] * font > h && Math.random() > 0.975) drops[i] = 0
+          drops[i]++
+        }
+        requestAnimationFrame(draw)
+      }
+      draw()
+    </script>
+  </body>
+</html>

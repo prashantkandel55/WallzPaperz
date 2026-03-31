@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Rainy Window</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: radial-gradient(circle at 20% 20%, #1e293b, #020617);
+        overflow: hidden;
+      }
+      canvas {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="c"></canvas>
+    <script>
+      const cv = document.getElementById('c')
+      const ctx = cv.getContext('2d')
+      let w, h,
+        streaks = []
+      function resize() {
+        w = cv.width = innerWidth
+        h = cv.height = innerHeight
+        streaks = Array.from({ length: Math.floor(w / 10) }, (_, i) => ({
+          x: (i / w) * w,
+          y: Math.random() * h,
+          len: 20 + Math.random() * 40,
+          thick: 1 + Math.random(),
+          v: 10 + Math.random() * 14
+        }))
+      }
+      addEventListener('resize', resize)
+      resize()
+      function frame() {
+        ctx.fillStyle = 'rgba(15,23,42,0.25)'
+        ctx.fillRect(0, 0, w, h)
+        ctx.strokeStyle = 'rgba(148,163,184,0.35)'
+        for (const s of streaks) {
+          ctx.lineWidth = s.thick
+          ctx.beginPath()
+          ctx.moveTo(s.x, s.y)
+          ctx.lineTo(s.x + 4, s.y + s.len)
+          ctx.stroke()
+          s.y += s.v
+          if (s.y > h) s.y = -s.len
+        }
+        ctx.fillStyle = 'rgba(15,23,42,0.35)'
+        ctx.fillRect(0, 0, w, h)
+        requestAnimationFrame(frame)
+      }
+      frame()
+    </script>
+  </body>
+</html>

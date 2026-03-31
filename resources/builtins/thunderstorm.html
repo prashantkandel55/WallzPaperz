@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Thunderstorm</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #0a0e17;
+        overflow: hidden;
+      }
+      canvas {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="c"></canvas>
+    <script>
+      const canvas = document.getElementById('c')
+      const ctx = canvas.getContext('2d')
+      let w,
+        h,
+        rain = [],
+        flash = 0,
+        nextFlash = 80
+      function resize() {
+        w = canvas.width = innerWidth
+        h = canvas.height = innerHeight
+        rain = Array.from({ length: Math.floor((w * h) / 12000) }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          len: 18 + Math.random() * 40,
+          v: 14 + Math.random() * 18
+        }))
+      }
+      addEventListener('resize', resize)
+      resize()
+      function tick() {
+        const g = ctx.createLinearGradient(0, 0, 0, h)
+        g.addColorStop(0, '#1e293b')
+        g.addColorStop(0.45, '#0f172a')
+        g.addColorStop(1, '#020617')
+        ctx.fillStyle = g
+        ctx.fillRect(0, 0, w, h)
+        if (flash > 0) {
+          ctx.fillStyle = 'rgba(226,232,240,' + flash * 0.35 + ')'
+          ctx.fillRect(0, 0, w, h)
+          flash *= 0.82
+          if (flash < 0.02) flash = 0
+        }
+        nextFlash--
+        if (nextFlash <= 0) {
+          if (Math.random() > 0.65) {
+            flash = 0.9 + Math.random() * 0.5
+            nextFlash = 30 + Math.floor(Math.random() * 50)
+          } else {
+            nextFlash = 20 + Math.floor(Math.random() * 100)
+          }
+        }
+        ctx.strokeStyle = 'rgba(148,163,184,0.35)'
+        ctx.lineWidth = 1
+        for (const r of rain) {
+          ctx.beginPath()
+          ctx.moveTo(r.x, r.y)
+          ctx.lineTo(r.x + 2, r.y + r.len)
+          ctx.stroke()
+          r.y += r.v
+          r.x += 1.2
+          if (r.y > h) {
+            r.y = -r.len
+            r.x = Math.random() * w
+          }
+        }
+        ctx.fillStyle = 'rgba(15,23,42,0.25)'
+        ctx.fillRect(0, h * 0.55, w, h * 0.45)
+        requestAnimationFrame(tick)
+      }
+      tick()
+    </script>
+  </body>
+</html>

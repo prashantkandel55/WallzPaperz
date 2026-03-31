@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Cyberpunk Rain</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: radial-gradient(circle at 50% 120%, #1e1b4b, #020617);
+        overflow: hidden;
+      }
+      canvas {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="c"></canvas>
+    <script>
+      const cv = document.getElementById('c')
+      const ctx = cv.getContext('2d')
+      let w, h,
+        drops = []
+      function resize() {
+        w = cv.width = innerWidth
+        h = cv.height = innerHeight
+        drops = Array.from({ length: Math.floor((w * h) / 9000) }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          len: 14 + Math.random() * 24,
+          speed: 8 + Math.random() * 10
+        }))
+      }
+      addEventListener('resize', resize)
+      resize()
+      function frame() {
+        ctx.fillStyle = 'rgba(2,6,23,0.22)'
+        ctx.fillRect(0, 0, w, h)
+        ctx.strokeStyle = 'rgba(56,189,248,0.55)'
+        ctx.lineWidth = 1
+        for (const d of drops) {
+          ctx.beginPath()
+          ctx.moveTo(d.x, d.y)
+          ctx.lineTo(d.x, d.y + d.len)
+          ctx.stroke()
+          d.y += d.speed
+          if (d.y > h) {
+            d.y = -d.len
+            d.x = Math.random() * w
+          }
+        }
+        ctx.fillStyle = 'rgba(244,63,94,0.08)'
+        ctx.fillRect(0, h * 0.65, w, h * 0.35)
+        requestAnimationFrame(frame)
+      }
+      frame()
+    </script>
+  </body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Gradient Flow</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #020617;
+      }
+      .g {
+        position: absolute;
+        inset: -20%;
+        background: conic-gradient(
+          from 180deg at 50% 50%,
+          #7c3aed,
+          #f43f5e,
+          #38bdf8,
+          #a855f7,
+          #7c3aed
+        );
+        filter: blur(80px);
+        opacity: 0.85;
+        animation: spin 24s linear infinite;
+      }
+      .grain {
+        position: absolute;
+        inset: 0;
+        opacity: 0.12;
+        mix-blend-mode: soft-light;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .g {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="g"></div>
+    <div class="grain"></div>
+  </body>
+</html>

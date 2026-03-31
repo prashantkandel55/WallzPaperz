@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Neon Synthwave</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #12071f;
+        overflow: hidden;
+      }
+      canvas {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="c"></canvas>
+    <script>
+      const c = document.getElementById('c')
+      const x = c.getContext('2d')
+      let w,
+        h,
+        t = 0,
+        horizon
+      function resize() {
+        w = c.width = innerWidth
+        h = c.height = innerHeight
+        horizon = h * 0.42
+      }
+      addEventListener('resize', resize)
+      resize()
+      function draw() {
+        t += 0.012
+        const sky = x.createLinearGradient(0, 0, 0, horizon)
+        sky.addColorStop(0, '#2e1064')
+        sky.addColorStop(0.5, '#6b21a8')
+        sky.addColorStop(1, '#f472b6')
+        x.fillStyle = sky
+        x.fillRect(0, 0, w, horizon)
+        const sunY = horizon - 40 + Math.sin(t * 0.5) * 6
+        const sunG = x.createLinearGradient(0, sunY - 80, 0, sunY + 20)
+        sunG.addColorStop(0, '#fbbf24')
+        sunG.addColorStop(0.5, '#f472b6')
+        sunG.addColorStop(1, 'rgba(244,114,182,0)')
+        x.fillStyle = sunG
+        x.beginPath()
+        x.arc(w * 0.5, sunY, 72, 0, Math.PI * 2)
+        x.fill()
+        x.fillStyle = '#0c0418'
+        x.fillRect(0, horizon, w, h - horizon)
+        x.strokeStyle = 'rgba(236,72,153,0.85)'
+        x.lineWidth = 1.2
+        const lines = 18
+        const vanishX = w * 0.5
+        const vanishY = horizon
+        for (let i = -lines; i <= lines; i++) {
+          const spread = (i / lines) * w * 0.9
+          x.beginPath()
+          x.moveTo(vanishX + spread * 0.05, vanishY)
+          x.lineTo(vanishX + spread, h)
+          x.stroke()
+        }
+        const rows = 14
+        for (let r = 0; r < rows; r++) {
+          const p = r / rows
+          const yy = vanishY + (h - vanishY) * (0.02 + p * 0.98)
+          const scale = 0.08 + p * 0.92
+          x.beginPath()
+          x.moveTo(vanishX - w * scale, yy)
+          x.lineTo(vanishX + w * scale, yy)
+          x.globalAlpha = 0.35 + p * 0.5
+          x.stroke()
+          x.globalAlpha = 1
+        }
+        x.fillStyle = 'rgba(0,0,0,0.15)'
+        x.fillRect(0, 0, w, h)
+        requestAnimationFrame(draw)
+      }
+      draw()
+    </script>
+  </body>
+</html>

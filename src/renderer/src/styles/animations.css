@@ -1,0 +1,39 @@
+@keyframes lux-fade-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes lux-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes lux-pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(124, 110, 247, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 32px rgba(124, 110, 247, 0.45);
+  }
+}
+
+.page-enter {
+  animation: lux-fade-slide-in 0.22s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter {
+    animation: none;
+  }
+}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Sakura</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: linear-gradient(180deg, #0f172a, #1e293b);
+        overflow: hidden;
+      }
+      canvas {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="c"></canvas>
+    <script>
+      const c = document.getElementById('c')
+      const g = c.getContext('2d')
+      let w, h,
+        petals = []
+      function resize() {
+        w = c.width = innerWidth
+        h = c.height = innerHeight
+        petals = Array.from({ length: 160 }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: 4 + Math.random() * 6,
+          vx: -0.4 + Math.random() * 0.8,
+          vy: 0.6 + Math.random() * 1.4,
+          rot: Math.random() * Math.PI,
+          vr: 0.02 + Math.random() * 0.04
+        }))
+      }
+      addEventListener('resize', resize)
+      resize()
+      function petalPath(ctx, x, y, r, rot) {
+        ctx.save()
+        ctx.translate(x, y)
+        ctx.rotate(rot)
+        ctx.fillStyle = 'rgba(251,207,232,0.85)'
+        ctx.beginPath()
+        ctx.ellipse(0, 0, r, r * 0.55, 0, 0, Math.PI * 2)
+        ctx.fill()
+        ctx.restore()
+      }
+      function loop() {
+        g.clearRect(0, 0, w, h)
+        const sky = g.createLinearGradient(0, 0, 0, h)
+        sky.addColorStop(0, '#0f172a')
+        sky.addColorStop(1, '#1e293b')
+        g.fillStyle = sky
+        g.fillRect(0, 0, w, h)
+        for (const p of petals) {
+          p.x += p.vx + Math.sin(p.y * 0.01) * 0.3
+          p.y += p.vy
+          p.rot += p.vr
+          if (p.y > h + 10) {
+            p.y = -10
+            p.x = Math.random() * w
+          }
+          petalPath(g, p.x, p.y, p.r, p.rot)
+        }
+        requestAnimationFrame(loop)
+      }
+      loop()
+    </script>
+  </body>
+</html>

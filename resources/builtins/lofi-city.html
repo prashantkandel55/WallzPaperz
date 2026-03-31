@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Lo-Fi City</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: linear-gradient(180deg, #312e81, #0f172a 55%, #020617);
+        overflow: hidden;
+      }
+      canvas {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="c"></canvas>
+    <script>
+      const canvas = document.getElementById('c')
+      const ctx = canvas.getContext('2d')
+      let w, h,
+        buildings,
+        t = 0
+      function resize() {
+        w = canvas.width = innerWidth
+        h = canvas.height = innerHeight
+        buildings = []
+        let x = 0
+        while (x < w + 40) {
+          const bw = 26 + Math.random() * 46
+          const bh = h * (0.25 + Math.random() * 0.45)
+          buildings.push({ x, w: bw, h: bh, windows: Math.floor(bw / 8) })
+          x += bw - 4
+        }
+      }
+      addEventListener('resize', resize)
+      resize()
+      function draw() {
+        t += 0.01
+        ctx.clearRect(0, 0, w, h)
+        const sky = ctx.createLinearGradient(0, 0, 0, h * 0.55)
+        sky.addColorStop(0, '#4c1d95')
+        sky.addColorStop(1, '#1e1b4b')
+        ctx.fillStyle = sky
+        ctx.fillRect(0, 0, w, h * 0.55)
+        ctx.fillStyle = '#fbbf24'
+        ctx.beginPath()
+        ctx.arc(w * 0.78 + Math.sin(t) * 8, h * 0.18, 26, 0, Math.PI * 2)
+        ctx.fill()
+        for (const b of buildings) {
+          const baseY = h - b.h
+          ctx.fillStyle = '#0f172a'
+          ctx.fillRect(b.x, baseY, b.w, b.h)
+          ctx.fillStyle = 'rgba(15,23,42,0.9)'
+          ctx.fillRect(b.x + 3, baseY + 6, b.w - 6, b.h - 10)
+          for (let i = 0; i < b.windows; i++) {
+            for (let j = 0; j < Math.floor(b.h / 14); j++) {
+              const on = Math.sin(t + i * 0.7 + j * 0.4) > 0.1
+              ctx.fillStyle = on ? 'rgba(250,204,21,0.75)' : 'rgba(30,64,175,0.35)'
+              ctx.fillRect(b.x + 6 + i * 8, baseY + 10 + j * 12, 4, 6)
+            }
+          }
+        }
+        ctx.fillStyle = 'rgba(2,6,23,0.85)'
+        ctx.fillRect(0, h * 0.72, w, h * 0.28)
+        requestAnimationFrame(draw)
+      }
+      draw()
+    </script>
+  </body>
+</html>

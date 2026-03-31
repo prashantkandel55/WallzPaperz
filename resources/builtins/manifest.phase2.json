@@ -1,0 +1,11 @@
+[
+  { "id": "cyberpunk-rain-city", "title": "Cyberpunk Rain City", "file": "cyberpunk-rain.html", "category": "Sci-Fi", "kind": "html" },
+  { "id": "neon-galaxy-spiral", "title": "Neon Galaxy Spiral", "file": "neon-galaxy.html", "category": "Abstract", "kind": "shader" },
+  { "id": "sakura-falling-petals", "title": "Sakura Falling Petals", "file": "sakura.html", "category": "Nature", "kind": "particle" },
+  { "id": "lava-lamp-blobs", "title": "Lava Lamp Metaballs", "file": "lava-lamp.html", "category": "Abstract", "kind": "shader" },
+  { "id": "starfield-warp", "title": "Warp Speed Hyperspace", "file": "starfield.html", "category": "Sci-Fi", "kind": "particle" },
+  { "id": "animated-gradient-flow", "title": "Gradient Flow", "file": "gradient-flow.html", "category": "Minimal", "kind": "html" },
+  { "id": "rainy-window", "title": "Rainy Cafe Window", "file": "rainy-window.html", "category": "Ambient", "kind": "html" },
+  { "id": "fireplace-glow", "title": "Fireplace Cabin", "file": "fireplace.html", "category": "Ambient", "kind": "html" },
+  { "id": "lofi-city-night", "title": "Lo-Fi Rooftop Night", "file": "lofi-city.html", "category": "Ambient", "kind": "html" }
+]

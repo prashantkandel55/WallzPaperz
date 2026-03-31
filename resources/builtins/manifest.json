@@ -1,0 +1,37 @@
+[
+  {
+    "id": "ultra-p1-aurora-borealis",
+    "title": "Aurora Borealis",
+    "file": "aurora.html",
+    "category": "Nature & Cosmos",
+    "kind": "shader"
+  },
+  {
+    "id": "ultra-p1-deep-ocean-abyss",
+    "title": "Deep Ocean Abyss",
+    "file": "ocean.html",
+    "category": "Nature & Cosmos",
+    "kind": "particle"
+  },
+  {
+    "id": "ultra-p1-thunderstorm",
+    "title": "Thunderstorm",
+    "file": "thunderstorm.html",
+    "category": "Nature & Cosmos",
+    "kind": "shader"
+  },
+  {
+    "id": "ultra-p1-matrix-code-rain",
+    "title": "Matrix Code Rain",
+    "file": "matrix.html",
+    "category": "Sci-Fi & Cyber",
+    "kind": "html"
+  },
+  {
+    "id": "ultra-p1-neon-synthwave-grid",
+    "title": "Neon Synthwave Grid",
+    "file": "synthwave.html",
+    "category": "Abstract & Art",
+    "kind": "html"
+  }
+]

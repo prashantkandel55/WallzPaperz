@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Starfield</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #000;
+        overflow: hidden;
+      }
+      canvas {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="c"></canvas>
+    <script>
+      const c = document.getElementById('c')
+      const x = c.getContext('2d')
+      let w, h,
+        stars,
+        speed = 1.6
+      function resize() {
+        w = c.width = innerWidth
+        h = c.height = innerHeight
+        stars = Array.from({ length: 900 }, () => ({
+          x: Math.random() * w - w / 2,
+          y: Math.random() * h - h / 2,
+          z: Math.random() * w
+        }))
+      }
+      addEventListener('resize', resize)
+      resize()
+      function loop() {
+        x.fillStyle = '#000'
+        x.fillRect(0, 0, w, h)
+        const cx = w / 2
+        const cy = h / 2
+        for (const s of stars) {
+          s.z -= speed * 6
+          if (s.z <= 0) {
+            s.x = Math.random() * w - w / 2
+            s.y = Math.random() * h - h / 2
+            s.z = w
+          }
+          const k = 128 / s.z
+          const px = s.x * k + cx
+          const py = s.y * k + cy
+          if (px < 0 || px >= w || py < 0 || py >= h) continue
+          const size = (1 - s.z / w) * 2.2
+          x.fillStyle = 'rgba(255,255,255,' + (1 - s.z / w) + ')'
+          x.fillRect(px, py, size, size)
+        }
+        requestAnimationFrame(loop)
+      }
+      loop()
+    </script>
+  </body>
+</html>

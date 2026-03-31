@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Ocean</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #001018;
+        overflow: hidden;
+      }
+      canvas {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="c"></canvas>
+    <script>
+      const c = document.getElementById('c')
+      const x = c.getContext('2d')
+      let w, h,
+        parts = []
+      function resize() {
+        w = c.width = innerWidth
+        h = c.height = innerHeight
+        parts = Array.from({ length: 420 }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: 1 + Math.random() * 2.5,
+          vx: -0.3 - Math.random() * 0.8,
+          vy: Math.sin(Math.random() * 6) * 0.2
+        }))
+      }
+      addEventListener('resize', resize)
+      resize()
+      function loop() {
+        x.fillStyle = '#001018'
+        x.fillRect(0, 0, w, h)
+        const grd = x.createLinearGradient(0, h * 0.4, 0, h)
+        grd.addColorStop(0, 'rgba(6,182,212,0.15)')
+        grd.addColorStop(1, 'rgba(2,6,23,0.9)')
+        x.fillStyle = grd
+        x.fillRect(0, h * 0.35, w, h * 0.65)
+        x.fillStyle = 'rgba(125,211,252,0.35)'
+        for (const p of parts) {
+          p.x += p.vx
+          p.y += p.vy + Math.sin(p.x * 0.01) * 0.15
+          if (p.x < 0) p.x = w
+          if (p.y < 0 || p.y > h) p.y = Math.random() * h * 0.5
+          x.beginPath()
+          x.arc(p.x, p.y, p.r, 0, Math.PI * 2)
+          x.fill()
+        }
+        requestAnimationFrame(loop)
+      }
+      loop()
+    </script>
+  </body>
+</html>

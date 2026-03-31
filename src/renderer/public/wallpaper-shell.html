@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- No CSP: this document loads arbitrary file:// media from the library. -->
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        background: #000;
+        overflow: hidden;
+      }
+      video,
+      img {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    </style>
+  </head>
+  <body>
+    <video id="v" loop playsinline muted style="display: none"></video>
+    <img id="i" alt="" style="display: none" />
+    <script>
+      window.__wallzApply = function (opts) {
+        var v = document.getElementById('v')
+        var i = document.getElementById('i')
+        if (!v || !i) return
+        if (opts.mode === 'video') {
+          i.style.display = 'none'
+          v.style.display = 'block'
+          v.src = opts.src
+          v.playbackRate = opts.playbackRate || 1
+          v.muted = !!opts.muted
+          v.play().catch(function () {})
+        } else {
+          v.style.display = 'none'
+          try {
+            v.pause()
+          } catch (e) {}
+          i.style.display = 'block'
+          i.src = opts.src
+        }
+      }
+    </script>
+  </body>
+</html>
